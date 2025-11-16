@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Infografía – Consultas de Proyección y Selección</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --primary: #1b3b6f;
+      --secondary: #00bfa6;
+      --accent: #ffb300;
+      --bg: #f5f7fb;
+      --text: #233142;
+      --card-bg: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: radial-gradient(circle at top left, #e3f2fd, #f5f7fb);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 1.5rem;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 24px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      padding: 2rem 2.5rem 2.5rem;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      align-items: center;
+      margin-bottom: 2rem;
+      border-bottom: 3px solid rgba(0, 0, 0, 0.05);
+      padding-bottom: 1.5rem;
+    }
+
+    .title-block {
+      flex: 1 1 260px;
+    }
+
+    .title-block h1 {
+      font-size: 1.9rem;
+      color: var(--primary);
+      margin-bottom: 0.3rem;
+    }
+
+    .title-block h2 {
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: #4a4a4a;
+      margin-bottom: 0.6rem;
+    }
+
+    .tagline {
+      font-size: 0.92rem;
+      color: #555;
+      background: #e3f2fd;
+      border-left: 4px solid var(--primary);
+      padding: 0.4rem 0.7rem;
+      border-radius: 6px;
+    }
+
+    .badge-year {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--primary);
+      color: #fff;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .badge-year span {
+      font-size: 0.9rem;
+    }
+
+    .circle-logo {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: conic-gradient(from 160deg, var(--secondary), var(--accent), var(--primary), var(--secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.2rem;
+      text-align: center;
+      padding: 0.5rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    h3.section-title {
+      margin-top: 1.7rem;
+      margin-bottom: 0.8rem;
+      font-size: 1.2rem;
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    h3.section-title span.icon {
+      font-size: 1.2rem;
+    }
+
+    p {
+      font-size: 0.95rem;
+      margin-bottom: 0.55rem;
+    }
+
+    ul {
+      margin-left: 1.2rem;
+      margin-bottom: 0.6rem;
+      font-size: 0.95rem;
+    }
+
+    ul li {
+      margin-bottom: 0.25rem;
+    }
+
+    .grid-two {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .pill {
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+      background: var(--card-bg);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.04);
+      border: 1px solid rgba(0, 0, 0, 0.04);
+    }
+
+    .pill h4 {
+      font-size: 1rem;
+      margin-bottom: 0.2rem;
+      color: var(--primary);
+    }
+
+    .pill span.label {
+      display: inline-block;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #777;
+      margin-bottom: 0.15rem;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.35rem;
+    }
+
+    .chip {
+      font-size: 0.78rem;
+      padding: 0.3rem 0.6rem;
+      border-radius: 999px;
+      background: #e0f2f1;
+      color: #00695c;
+    }
+
+    .chip-alt {
+      background: #fff3cd;
+      color: #8a6d3b;
+    }
+
+    .section-emphasis {
+      background: linear-gradient(135deg, #e3f2fd, #e8f5e9);
+      border-radius: 18px;
+      padding: 1rem 1.2rem;
+      margin-top: 0.5rem;
+      margin-bottom: 0.8rem;
+      border: 1px solid rgba(0, 0, 0, 0.04);
+    }
+
+    .section-emphasis h4 {
+      font-size: 1rem;
+      margin-bottom: 0.4rem;
+      color: var(--primary);
+    }
+
+    .cards-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 14px;
+      padding: 0.9rem 1rem;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+      border-top: 3px solid var(--secondary);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      right: -40px;
+      bottom: -40px;
+      width: 80px;
+      height: 80px;
+      background: radial-gradient(circle at center, rgba(0, 191, 166, 0.25), transparent 60%);
+    }
+
+    .card h4 {
+      font-size: 0.98rem;
+      color: var(--primary);
+      margin-bottom: 0.1rem;
+    }
+
+    .card span.mini {
+      font-size: 0.8rem;
+      color: #777;
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+
+    .card ul {
+      margin-left: 1rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .card ul li {
+      font-size: 0.9rem;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+    }
+
+    .card.badge-proyeccion {
+      border-top-color: var(--accent);
+    }
+
+    .card.badge-seleccion {
+      border-top-color: var(--secondary);
+    }
+
+    .card.badge-extra {
+      border-top-color: var(--primary);
+    }
+
+    .team-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.7rem;
+      margin-top: 0.6rem;
+    }
+
+    .team-item {
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 0.6rem 0.8rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+      border-left: 4px solid var(--primary);
+      font-size: 0.9rem;
+    }
+
+    .team-item strong {
+      display: block;
+      margin-bottom: 0.15rem;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: #e8eaf6;
+      color: #303f9f;
+      margin-right: 0.3rem;
+    }
+
+    .links-box {
+      background: #f9fbe7;
+      border-radius: 14px;
+      padding: 0.9rem 1rem;
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      font-size: 0.9rem;
+    }
+
+    .links-box a {
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .links-box a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      margin-top: 1.8rem;
+      padding-top: 1rem;
+      border-top: 1px dashed rgba(0, 0, 0, 0.1);
+      font-size: 0.82rem;
+      color: #666;
+      text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 0.8rem;
+      }
+      main {
+        padding: 1.4rem 1.1rem 1.6rem;
+      }
+      .circle-logo {
+        width: 100px;
+        height: 100px;
+        font-size: 1rem;
+      }
+      .title-block h1 {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="title-block">
+        <div class="badge-year">
+          <span>🇵🇪</span>
+          <span>“Año del Bicentenario de la recuperación y consolidación de la economía peruana”</span>
+        </div>
+        <h1>Consultas de Proyección y Selección</h1>
+        <h2>Sistema de inventario con ORM en Visual Studio 2022</h2>
+        <p class="tagline">
+          Infografía basada en la práctica del equipo <strong>“Los Orcalitos”</strong>, donde se aplican
+          consultas sobre la base de datos para obtener información precisa y optimizar el análisis.
+        </p>
+      </div>
+      <div class="circle-logo">
+        <div>
+          LOS<br />
+          ORCALITOS
+        </div>
+      </div>
+    </header>
+
+    <!-- 1. INTRODUCCIÓN -->
+    <section>
+      <h3 class="section-title">
+        <span class="icon">📌</span> 1. Introducción
+      </h3>
+      <p>
+        En esta práctica se aplican consultas de <strong>proyección</strong> y <strong>selección</strong> en una base de datos
+        de inventario. La combinación de ambas permite trabajar sólo con la información necesaria:
+      </p>
+      <ul>
+        <li><strong>Proyección:</strong> extrae columnas específicas de una tabla (qué atributos se necesitan).</li>
+        <li><strong>Selección:</strong> filtra filas según condiciones (qué registros cumplen un criterio).</li>
+      </ul>
+      <p>
+        Gracias a estas operaciones se reduce el volumen de datos, se mejora el rendimiento de las consultas
+        y se facilita la generación de reportes y análisis rápidos.
+      </p>
+    </section>
+
+    <!-- 2. PROYECCIÓN VS SELECCIÓN -->
+    <section>
+      <h3 class="section-title">
+        <span class="icon">⚙️</span> 2. Proyección vs. Selección en bases de datos
+      </h3>
+
+      <div class="grid-two">
+        <div class="pill">
+          <span class="label">Operación 1</span>
+          <h4>Proyección (π)</h4>
+          <p>
+            Se centra en las <strong>columnas</strong> de una tabla.
+          </p>
+          <ul>
+            <li>Devuelve sólo los campos relevantes (ID, nombre, precio, etc.).</li>
+            <li>Ayuda a simplificar la vista de los datos.</li>
+            <li>Evita transferir atributos que no se necesitan.</li>
+          </ul>
+          <div class="chips">
+            <span class="chip">Menos columnas</span>
+            <span class="chip-alt">Consultas más claras</span>
+          </div>
+        </div>
+
+        <div class="pill">
+          <span class="label">Operación 2</span>
+          <h4>Selección (σ)</h4>
+          <p>
+            Se centra en las <strong>filas/registros</strong>.
+          </p>
+          <ul>
+            <li>Devuelve sólo los registros que cumplen una condición.</li>
+            <li>Permite filtrar por ID, ciudad, país, etc.</li>
+            <li>Es clave para buscar clientes, productos o proveedores específicos.</li>
+          </ul>
+          <div class="chips">
+            <span class="chip">Filtrado de registros</span>
+            <span class="chip-alt">Datos relevantes</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-emphasis">
+        <h4>¿Por qué combinarlas?</h4>
+        <p>
+          Al usar proyección y selección juntas se obtiene exactamente la información necesaria:
+          <strong>las columnas y filas pertinentes</strong>. Esto es ideal para reportes, paneles de control,
+          análisis de ventas y seguimiento de inventarios.
+        </p>
+      </div>
+    </section>
+
+    <!-- 2.1 CONSULTAS DE PROYECCIÓN -->
+    <section>
+      <h3 class="section-title">
+        <span class="icon">📊</span> 3. Consultas de Proyección
+      </h3>
+      <p>
+        Las consultas de proyección se aplicaron sobre tablas clave del sistema de inventario: CLIENTES,
+        EMPLEADOS, PRODUCTOS y PROVEEDORES.
+      </p>
+
+      <div class="cards-row">
+        <article class="card badge-proyeccion">
+          <h4>Consulta 1 – Proyección sobre CLIENTES</h4>
+          <span class="mini">Tabla: CLIENTES</span>
+          <ul>
+            <li><strong>Atributos:</strong> ID, Nombre, Ciudad, País.</li>
+            <li>Se ocultan otras columnas que no se requieren en el reporte.</li>
+          </ul>
+          <p>
+            Permite ver una <strong>lista resumida de clientes</strong> con datos básicos de ubicación.
+          </p>
+        </article>
+
+        <article class="card badge-proyeccion">
+          <h4>Consulta 2 – Proyección sobre EMPLEADOS</h4>
+          <span class="mini">Tabla: EMPLEADOS</span>
+          <ul>
+            <li><strong>Atributos:</strong> ID, Nombres, Cargo, Ciudad.</li>
+          </ul>
+          <p>
+            Muestra de forma compacta quiénes trabajan en la empresa, qué cargo tienen y en qué ciudad.
+          </p>
+        </article>
+
+        <article class="card badge-proyeccion">
+          <h4>Consulta 3 – Proyección sobre PRODUCTOS</h4>
+          <span class="mini">Tabla: PRODUCTOS</span>
+          <ul>
+            <li><strong>Atributos:</strong> ID, Nombre, Precio, Stock, Cantidad.</li>
+          </ul>
+          <p>
+            Resume la información más importante de cada producto, útil para monitorear precios y stock.
+          </p>
+        </article>
+
+        <article class="card badge-proyeccion">
+          <h4>Consulta 4 – Proyección sobre PROVEEDORES</h4>
+          <span class="mini">Tabla: PROVEEDORES</span>
+          <ul>
+            <li><strong>Atributos:</strong> ID, Descripción, Contacto, País.</li>
+          </ul>
+          <p>
+            Proporciona una visión rápida de <strong>quiénes son los proveedores</strong> y cómo contactarlos.
+          </p>
+        </article>
+
+        <article class="card badge-extra">
+          <h4>Consulta 5 – Espacio para proyección adicional</h4>
+          <span class="mini">Extensión de la práctica</span>
+          <p>
+            En el informe se reserva la <strong>Consulta 5</strong> para una posible proyección adicional
+            según las necesidades del curso o de la base de datos, manteniendo la flexibilidad del sistema.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2.2 CONSULTAS DE SELECCIÓN -->
+    <section>
+      <h3 class="section-title">
+        <span class="icon">📋</span> 4. Consultas de Selección
+      </h3>
+      <p>
+        Las consultas de selección se aplican para recuperar conjuntos completos de registros o búsquedas
+        específicas por criterio.
+      </p>
+
+      <div class="cards-row">
+        <article class="card badge-seleccion">
+          <h4>Consulta 1 – Todos los CLIENTES</h4>
+          <span class="mini">Selección sobre CLIENTES</span>
+          <p>
+            Recupera <strong>todos los registros de clientes</strong>. Útil para tener una vista general de la cartera
+            de clientes y validar que la tabla esté correctamente cargada.
+          </p>
+        </article>
+
+        <article class="card badge-seleccion">
+          <h4>Consulta 2 – Todos los EMPLEADOS</h4>
+          <span class="mini">Selección sobre EMPLEADOS</span>
+          <p>
+            Muestra <strong>todos los empleados registrados</strong> en la base de datos. Sirve para confirmar el
+            personal disponible y su correcta carga en el sistema.
+          </p>
+        </article>
+
+        <article class="card badge-seleccion">
+          <h4>Consulta 3 – Todos los PRODUCTOS</h4>
+          <span class="mini">Selección sobre PRODUCTOS</span>
+          <p>
+            Devuelve <strong>el catálogo completo de productos</strong>. Es la base para posteriores filtros (por precio,
+            stock, categoría, etc.).
+          </p>
+        </article>
+
+        <article class="card badge-seleccion">
+          <h4>Consulta 4 – Todos los PROVEEDORES</h4>
+          <span class="mini">Selección sobre PROVEEDORES</span>
+          <p>
+            Recupera <strong>todos los proveedores</strong>, permitiendo verificar la red de abastecimiento del sistema
+            de inventario.
+          </p>
+        </article>
+
+        <article class="card badge-seleccion">
+          <h4>Consulta 5 – CLIENTES por ID</h4>
+          <span class="mini">Selección específica por criterio</span>
+          <p>
+            Filtra la tabla CLIENTES para mostrar sólo <strong>el cliente que coincide con un ID determinado</strong>.
+          </p>
+          <ul>
+            <li>Permite búsquedas puntuales (por ejemplo, para atención o actualización de datos).</li>
+            <li>Demuestra el uso de condiciones en la cláusula WHERE o su equivalente en la herramienta ORM.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. CONCLUSIÓN -->
+    <section>
+      <h3 class="section-title">
+        <span class="icon">✅</span> 5. Conclusión de la práctica
+      </h3>
+      <div class="section-emphasis">
+        <h4>Resultados clave</h4>
+        <ul>
+          <li>
+            Se aplicaron correctamente <strong>consultas de proyección y selección</strong> sobre la base de datos de un
+            sistema de inventario.
+          </li>
+          <li>
+            La implementación se realizó en <strong>Visual Studio 2022</strong>, utilizando un enfoque ORM sobre la base
+            de datos Northwind.
+          </li>
+          <li>
+            Las consultas permitieron extraer sólo los atributos necesarios y <strong>filtrar registros relevantes</strong>,
+            reduciendo el volumen de datos transferidos.
+          </li>
+          <li>
+            Los resultados se validaron mediante <strong>capturas de pantalla y salidas en la consola/tabla</strong>,
+            anexadas como evidencia.
+          </li>
+        </ul>
+        <p>
+          En conjunto, la práctica refuerza el uso de operaciones básicas del álgebra relacional como
+          fundamento para el diseño de consultas eficientes en sistemas reales de información.
+        </p>
+      </div>
+    </section>
+
+    <!-- EQUIPO -->
+    <section>
+      <h3 class="section-title">
+        <span class="icon">👥</span> 6. Equipo de Desarrollo “Los Orcalitos”
+      </h3>
+      <p>
+        Todos los integrantes participaron con un aporte del <strong>100&nbsp;%</strong> en el desarrollo de la práctica.
+      </p>
+      <div class="team-list">
+        <div class="team-item">
+          <strong>Guizado Luque, Yosahandy</strong>
+          <span class="tag">100 %</span>
+          <span>Desarrollo y documentación de consultas.</span>
+        </div>
+        <div class="team-item">
+          <strong>Huarancca Ccori, Rodrigo</strong>
+          <span class="tag">100 %</span>
+          <span>Implementación en Visual Studio 2022.</span>
+        </div>
+        <div class="team-item">
+          <strong>Portilla Alanoca, Efrain Emiliano (SM)</strong>
+          <span class="tag">100 %</span>
+          <span>Scrum Master y coordinación del equipo.</span>
+        </div>
+        <div class="team-item">
+          <strong>Laura Paz, Mariano Jhoshua</strong>
+          <span class="tag">100 %</span>
+          <span>Pruebas y validación de resultados.</span>
+        </div>
+        <div class="team-item">
+          <strong>Roque Quispe, Adriana</strong>
+          <span class="tag">100 %</span>
+          <span>Redacción del informe e infografía.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANEXOS -->
+    <section>
+      <h3 class="section-title">
+        <span class="icon">📎</span> 7. Anexos y evidencias
+      </h3>
+      <div class="links-box">
+        <p><strong>Repositorio en GitHub:</strong></p>
+        <p>
+          El proyecto se encuentra documentado en el repositorio:
+          <br />
+          <a href="https://github.com/Rodri7930/DS---ORM---Northwind" target="_blank" rel="noopener noreferrer">
+            github.com/Rodri7930/DS---ORM---Northwind
+          </a>
+        </p>
+        <p style="margin-top:0.4rem;">
+          Además, se elaboró una <strong>infografía visual</strong> que resume el proyecto, junto con capturas que
+          evidencian la estructura del repositorio (carpetas <em>Pages</em>, <em>Models</em>, scripts, README)
+          y el correcto funcionamiento de las consultas.
+        </p>
+      </div>
+    </section>
+
+    <footer>
+      “Año del Bicentenario de la recuperación y consolidación de la economía peruana” – Práctica de
+      consultas de proyección y selección en bases de datos.
+    </footer>
+  </main>
+</body>
+</html>
